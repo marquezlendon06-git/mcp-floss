@@ -1,0 +1,29 @@
+# MCP server
+mcp>=1.0.0
+
+# FLOSS runtime dependencies (from flare-floss pyproject.toml)
+tabulate>=0.9
+pydantic>=2
+tqdm>=4
+halo>=0.0.31
+rich>=13
+pefile>=2022.5.30
+# binary2strings is a C extension. Pre-built wheels exist for Python 3.10–3.13.
+# On Python 3.14+ (or if no wheel is available), it requires Microsoft C++ Build Tools:
+#   https://visualstudio.microsoft.com/visual-cpp-build-tools/
+# If it fails to install, Rust-specific string extraction is silently skipped;
+# all other tools (static, stack, tight, decoded) continue to work normally.
+binary2strings>=0.1
+viv-utils[flirt]>=0.7.9
+vivisect>=1.1.1
+dncil>=1.0.2
+networkx>=3
+
+# MCP server registration (run once per machine after pip install):
+#   claude mcp add floss "<full-path-to-python>" "<full-path-to-mcp-floss>/server.py"
+#
+# Use the full path to your Python executable — do NOT rely on "python" being on PATH.
+# Example (Windows):
+#   claude mcp add floss "C:\Users\YourName\AppData\Local\Programs\Python\Python314\python.exe" "C:\path\to\mcp-floss\server.py"
+# Example (macOS/Linux):
+#   claude mcp add floss "/usr/bin/python3" "/path/to/mcp-floss/server.py"
